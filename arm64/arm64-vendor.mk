@@ -7,7 +7,8 @@ PRODUCT_PACKAGES += \
     Phonesky \
     GoogleServicesFramework \
     GoogleContactsSyncAdapter \
-    GoogleCalendarSyncAdapter
+    GoogleCalendarSyncAdapter \
+    GmsCoreOverlay
 
 # Shared libraries
 PRODUCT_COPY_FILES += \
@@ -19,10 +20,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     vendor/gapps/arm64/proprietary/framework/com.google.android.maps.jar:system/framework/com.google.android.maps.jar \
     vendor/gapps/arm64/proprietary/framework/com.google.android.dialer.support.jar:system/framework/com.google.android.dialer.support.jar
-
-# Static framework overlay
-PRODUCT_COPY_FILES += \
-    vendor/gapps/arm64/proprietary/overlay/GmsCoreOverlay.apk:system/overlay/GmsCoreOverlay.apk
 
 # Permissions
 PRODUCT_COPY_FILES += \
