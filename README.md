@@ -56,8 +56,22 @@ Then either build normally (no GApps) or with the switch:
 mka WITH_GAPPS=true bacon
 ```
 
+On the build VM the wrapper takes the same flag without dropping the build
+identity reset or the dashboard stream:
+
+```sh
+env WITH_GAPPS=true JOBS=8 ./run-build.sh eng
+```
+
 The device tree inherits `vendor/gapps/arm64/arm64-vendor.mk` only when
 `WITH_GAPPS=true`.
+
+Make does not remove installed files that leave `PRODUCT_PACKAGES`, so a build
+with `WITH_GAPPS=false` after a GApps build keeps the apps in the system image
+unless `mka installclean` runs first. `start-build.sh` checks for
+`out/target/product/*/system/priv-app/PrebuiltGmsCoreSc` and runs
+`installclean` automatically in that case; a manual `mka` build must do it by
+hand.
 
 ## Notes
 
@@ -74,3 +88,7 @@ The device tree inherits `vendor/gapps/arm64/arm64-vendor.mk` only when
   regardless of this package.
 - GApps installed this way survive OTA updates because they are part of the
   system image; no `addon.d` script is used.
+- Verified build: `eng.ubuntu.20261212.190555` (eng, `WITH_GAPPS=true`), 12:35.
+  The system image keeps 533,266,432 B free (130,192 blocks); the OTA zip is
+  1,148,556,203 B, SHA-256
+  `d3749f5d4cd24041c6d5651abe63c75842e2f09b46aac4b507b79abdd120931d`.
