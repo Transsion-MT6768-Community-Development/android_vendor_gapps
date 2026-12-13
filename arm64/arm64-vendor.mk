@@ -12,9 +12,7 @@ PRODUCT_PACKAGES += \
 
 # Shared libraries
 PRODUCT_COPY_FILES += \
-    vendor/gapps/arm64/proprietary/lib/libjni_latinimegoogle.so:system/lib/libjni_latinimegoogle.so \
-    vendor/gapps/arm64/proprietary/lib64/libgdx.so:system/lib64/libgdx.so \
-    vendor/gapps/arm64/proprietary/lib64/libjni_latinimegoogle.so:system/lib64/libjni_latinimegoogle.so
+    vendor/gapps/arm64/proprietary/lib64/libgdx.so:system/lib64/libgdx.so
 
 # Framework libraries
 PRODUCT_COPY_FILES += \
@@ -55,6 +53,3 @@ PRODUCT_COPY_FILES += \
     vendor/gapps/arm64/proprietary/etc/firmware/music_detector.sound_model_tflite:system/etc/firmware/music_detector.sound_model_tflite \
     vendor/gapps/arm64/proprietary/etc/firmware/music_detector.sound_model_2:system/etc/firmware/music_detector.sound_model_2 \
     vendor/gapps/arm64/proprietary/etc/firmware/music_detector.sound_model:system/etc/firmware/music_detector.sound_model
-
-# Add-ons
-$(call inherit-product, vendor/gapps/arm64/addons/addons.mk)

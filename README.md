@@ -1,9 +1,9 @@
 # android_vendor_gapps
 
 Prebuilt Google apps for the Infinix Note 11 (`X663`) LineageOS 19.1 build,
-from **NikGapps Core arm64 12.1** and its **12.1 add-ons**. The device tree
-enables them only when the product is built with `WITH_GAPPS=true`; the default
-build stays GApps-free.
+from **NikGapps Core arm64 12.1** only. The device tree enables them only when
+the product is built with `WITH_GAPPS=true`; the default build stays
+GApps-free.
 
 ## Source
 
@@ -31,7 +31,7 @@ build installs the files itself, so no recovery installer is involved.
 | `app/GoogleContactsSyncAdapter/` | Contacts sync adapter |
 | `app/GoogleCalendarSyncAdapter/` | Calendar sync adapter |
 | `overlay/GmsCoreOverlay.apk` | static framework overlay, priority 99 |
-| `lib/`, `lib64/` | `libjni_latinimegoogle`, `libgdx` |
+| `lib64/` | `libgdx` |
 | `framework/` | `com.google.android.maps.jar`, `com.google.android.dialer.support.jar` |
 | `etc/permissions/` | privapp/split allowlists and library declarations |
 | `etc/sysconfig/` | features, hidden-API whitelist |
@@ -43,37 +43,14 @@ build installs the files itself, so no recovery installer is involved.
 jars and the `etc` files are installed by `arm64-vendor.mk` with
 `PRODUCT_COPY_FILES`, so they land byte-for-byte.
 
-## Add-ons
+## Core only
 
-`arm64/addons/proprietary/` holds 17 apps from the 04-Feb-2026 12.1 add-on
-releases, 493,510,031 bytes in total. Each add-on's own `installer.sh` file
-list was used as the map; `arm64/addons/Android.mk` builds the APKs and
-`addons.mk` installs the rest.
-
-| Add-on | Package | Install |
-|---|---|---|
-| Google Dialer | `com.google.android.dialer` | `priv-app`, overlay |
-| Google Contacts | `com.google.android.contacts` | `app`, overlay |
-| Google Messages | `com.google.android.apps.messaging` | `app`, overlay |
-| Carrier Services | `com.google.android.ims` | `priv-app` |
-| Google Calendar | `com.google.android.calendar` | `priv-app` |
-| Google Clock | `com.google.android.deskclock` | `app`, overlay |
-| Google Calculator | `com.google.android.calculator` | `app` |
-| Files by Google | `com.google.android.documentsui` | `priv-app` |
-| Gboard | `com.google.android.inputmethod.latin` | `app`, `/system/usr` data |
-| Google TTS | `com.google.android.tts` | `app`, overlay |
-| Google Sounds | `com.google.android.soundpicker` | `app`, overlay |
-| Digital Wellbeing | `com.google.android.apps.wellbeing` | `priv-app`, sysconfig, overlay |
-| Device Health Services | `com.google.android.apps.turbo` | `priv-app`, two overlays |
-| Google Partner Setup | `com.google.android.partnersetup` | `priv-app` |
-| Pixel Wallpapers | `com.google.android.apps.wallpaper` | `priv-app`, overlay |
-| Markup | `com.google.android.markup` | `app` |
-| Location History | `com.google.android.gms.location.history` | `app`, overlay |
-
-The 11 overlays are built as `LOCAL_IS_RUNTIME_RESOURCE_OVERLAY` prebuilts and
-installed in `/system/overlay`. Every privileged app's allowlist XML ships with
-its add-on; the core `NikGapps-privapp-permissions-google*.xml` files also list
-these packages.
+The 12.1 add-ons were removed on 2026-12-13 by request. GBoard, Pixel
+Wallpapers, Google TTS, Google Sounds, Carrier Services, Files by Google,
+Sound Picker and their overlays are no longer included: `arm64/addons/` is
+deleted and `arm64/Android.mk` defines the core modules only. The core
+allowlist XML files still list some of those packages; the entries are inert
+when the apps are absent.
 
 Deliberately **not** preinstalled: Google Search/Assistant (its add-on installs
 `Assistant.apk`, which expects the Google app), Keep (split APK), and the
@@ -114,21 +91,20 @@ hand.
 
 ## Notes
 
-- Files are stored with Git LFS (`*.apk`, `*.jar`, `*.so`, and everything
-  under `arm64/addons/proprietary/usr/`). Clone with `git-lfs` installed;
+- Files are stored with Git LFS (`*.apk`, `*.jar`, `*.so`). Clone with
+  `git-lfs` installed;
   without it the APKs are pointer files and the build would install broken
   stubs.
 - The apps are signed by Google and are **not** redistributable with public
   ROM releases. Published X663 builds stay GApps-free; a GApps build is for
   private use.
-- The payload needs ~190 MiB inside `/system`. The X663 system partition is
-  padded with 512 MiB of reserved free space, so no partition resize is
-  needed.
+- `b1f5918` removed the 512 MiB system partition reserve, so system free space
+  is measured per build instead of assumed.
 - Play Integrity / SafetyNet will fail on a test-key (`eng`/`userdebug`) build
   regardless of this package.
 - GApps installed this way survive OTA updates because they are part of the
   system image; no `addon.d` script is used.
-- Verified build: `eng.ubuntu.20261212.190555` (eng, `WITH_GAPPS=true`), 12:35.
-  The system image keeps 533,266,432 B free (130,192 blocks); the OTA zip is
-  1,148,556,203 B, SHA-256
-  `d3749f5d4cd24041c6d5651abe63c75842e2f09b46aac4b507b79abdd120931d`.
+- Last build with the add-ons: `eng.ubuntu.20261213.031325` (eng,
+  `WITH_GAPPS=true`). It keeps 4,530,176 B free in system, 909,312 B in
+  system_ext, 1,433,600 B in product and 2,924,544 B in vendor (`dumpe2fs -h`,
+  0 reserved blocks). A core-only build has not been run yet.
