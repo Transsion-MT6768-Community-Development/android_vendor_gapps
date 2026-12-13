@@ -55,3 +55,6 @@ PRODUCT_COPY_FILES += \
     vendor/gapps/arm64/proprietary/etc/firmware/music_detector.sound_model_tflite:system/etc/firmware/music_detector.sound_model_tflite \
     vendor/gapps/arm64/proprietary/etc/firmware/music_detector.sound_model_2:system/etc/firmware/music_detector.sound_model_2 \
     vendor/gapps/arm64/proprietary/etc/firmware/music_detector.sound_model:system/etc/firmware/music_detector.sound_model
+
+# Add-ons
+$(call inherit-product, vendor/gapps/arm64/addons/addons.mk)

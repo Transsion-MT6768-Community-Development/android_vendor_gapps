@@ -1,8 +1,9 @@
 # android_vendor_gapps
 
 Prebuilt Google apps for the Infinix Note 11 (`X663`) LineageOS 19.1 build,
-from **NikGapps Core arm64 12.1**. The device tree enables them only when the
-product is built with `WITH_GAPPS=true`; the default build stays GApps-free.
+from **NikGapps Core arm64 12.1** and its **12.1 add-ons**. The device tree
+enables them only when the product is built with `WITH_GAPPS=true`; the default
+build stays GApps-free.
 
 ## Source
 
@@ -38,9 +39,47 @@ build installs the files itself, so no recovery installer is involved.
 | `etc/security/fsverity/` | GMS/Play Store fs-verity certificates |
 | `etc/firmware/` | Now Playing sound models |
 
-`Android.mk` builds the six apps as prebuilts (`PRESIGNED`); libraries, jars
-and the `etc` files are installed by `arm64-vendor.mk` with
+`Android.mk` builds the six core apps as prebuilts (`PRESIGNED`); libraries,
+jars and the `etc` files are installed by `arm64-vendor.mk` with
 `PRODUCT_COPY_FILES`, so they land byte-for-byte.
+
+## Add-ons
+
+`arm64/addons/proprietary/` holds 17 apps from the 04-Feb-2026 12.1 add-on
+releases, 493,510,031 bytes in total. Each add-on's own `installer.sh` file
+list was used as the map; `arm64/addons/Android.mk` builds the APKs and
+`addons.mk` installs the rest.
+
+| Add-on | Package | Install |
+|---|---|---|
+| Google Dialer | `com.google.android.dialer` | `priv-app`, overlay |
+| Google Contacts | `com.google.android.contacts` | `app`, overlay |
+| Google Messages | `com.google.android.apps.messaging` | `app`, overlay |
+| Carrier Services | `com.google.android.ims` | `priv-app` |
+| Google Calendar | `com.google.android.calendar` | `priv-app` |
+| Google Clock | `com.google.android.deskclock` | `app`, overlay |
+| Google Calculator | `com.google.android.calculator` | `app` |
+| Files by Google | `com.google.android.documentsui` | `priv-app` |
+| Gboard | `com.google.android.inputmethod.latin` | `app`, `/system/usr` data |
+| Google TTS | `com.google.android.tts` | `app`, overlay |
+| Google Sounds | `com.google.android.soundpicker` | `app`, overlay |
+| Digital Wellbeing | `com.google.android.apps.wellbeing` | `priv-app`, sysconfig, overlay |
+| Device Health Services | `com.google.android.apps.turbo` | `priv-app`, two overlays |
+| Google Partner Setup | `com.google.android.partnersetup` | `priv-app` |
+| Pixel Wallpapers | `com.google.android.apps.wallpaper` | `priv-app`, overlay |
+| Markup | `com.google.android.markup` | `app` |
+| Location History | `com.google.android.gms.location.history` | `app`, overlay |
+
+The 11 overlays are built as `LOCAL_IS_RUNTIME_RESOURCE_OVERLAY` prebuilts and
+installed in `/system/overlay`. Every privileged app's allowlist XML ships with
+its add-on; the core `NikGapps-privapp-permissions-google*.xml` files also list
+these packages.
+
+Deliberately **not** preinstalled: Google Search/Assistant (its add-on installs
+`Assistant.apk`, which expects the Google app), Keep (split APK), and the
+content apps Chrome, YouTube, Maps, Photos, Gmail, Drive, Docs, Sheets, Slides,
+Meet, Play Games, Android Auto and Books. They install normally from the Play
+Store.
 
 ## Build integration
 
@@ -75,9 +114,10 @@ hand.
 
 ## Notes
 
-- Files are stored with Git LFS (`*.apk`, `*.jar`, `*.so`). Clone with
-  `git-lfs` installed; without it the APKs are pointer files and the build
-  would install broken stubs.
+- Files are stored with Git LFS (`*.apk`, `*.jar`, `*.so`, and everything
+  under `arm64/addons/proprietary/usr/`). Clone with `git-lfs` installed;
+  without it the APKs are pointer files and the build would install broken
+  stubs.
 - The apps are signed by Google and are **not** redistributable with public
   ROM releases. Published X663 builds stay GApps-free; a GApps build is for
   private use.
