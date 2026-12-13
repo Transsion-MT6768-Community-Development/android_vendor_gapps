@@ -2,52 +2,30 @@
 # GApps add-ons for X663 (arm64, Android 12.1)
 
 PRODUCT_PACKAGES += \
-    CalculatorGooglePrebuilt \
-    GoogleContacts \
     GoogleTTS \
     LatinIMEGooglePrebuilt \
-    LocationHistoryPrebuilt \
-    MarkupGoogle \
-    PrebuiltBugle \
-    PrebuiltDeskClockGoogle \
     SoundPickerPrebuilt \
-    CalendarGooglePrebuilt \
     CarrierServices \
     DocumentsUIGoogle \
-    GoogleDialer \
-    PartnerSetupPrebuilt \
-    Turbo \
     WallpaperPickerGoogleRelease \
-    WellbeingPreBuilt \
-    DeviceHealthServicesOverlay \
-    DigitalWellbeingOverlay \
-    GoogleClockOverlay \
-    GoogleContactsOverlay \
-    GoogleDialerOverlay \
-    GoogleLocationHistoryOverlay \
-    GoogleMessagesOverlay \
     GoogleSoundsOverlay \
     GoogleTTSOverlay \
-    GoogleWallpaperOverlay \
-    TurboOverlay
+    GoogleWallpaperOverlay
 
 # Permissions and system config
 PRODUCT_COPY_FILES += \
-    vendor/gapps/arm64/addons/proprietary/etc/permissions/com.google.android.apps.turbo.xml:system/etc/permissions/com.google.android.apps.turbo.xml \
     vendor/gapps/arm64/addons/proprietary/etc/permissions/com.google.android.apps.wallpaper.xml:system/etc/permissions/com.google.android.apps.wallpaper.xml \
-    vendor/gapps/arm64/addons/proprietary/etc/permissions/com.google.android.apps.wellbeing.xml:system/etc/permissions/com.google.android.apps.wellbeing.xml \
-    vendor/gapps/arm64/addons/proprietary/etc/permissions/com.google.android.calendar.xml:system/etc/permissions/com.google.android.calendar.xml \
-    vendor/gapps/arm64/addons/proprietary/etc/permissions/com.google.android.dialer.xml:system/etc/permissions/com.google.android.dialer.xml \
     vendor/gapps/arm64/addons/proprietary/etc/permissions/com.google.android.documentsui.xml:system/etc/permissions/com.google.android.documentsui.xml \
-    vendor/gapps/arm64/addons/proprietary/etc/permissions/com.google.android.ims.xml:system/etc/permissions/com.google.android.ims.xml \
-    vendor/gapps/arm64/addons/proprietary/etc/permissions/com.google.android.partnersetup.xml:system/etc/permissions/com.google.android.partnersetup.xml \
-    vendor/gapps/arm64/addons/proprietary/etc/sysconfig/wellbeing.xml:system/etc/sysconfig/wellbeing.xml
+    vendor/gapps/arm64/addons/proprietary/etc/permissions/com.google.android.ims.xml:system/etc/permissions/com.google.android.ims.xml
 
 # GBoard data
 PRODUCT_COPY_FILES += \
     vendor/gapps/arm64/addons/proprietary/usr/share/ime/google/d3_lms/ko_2018030706.zip:system/usr/share/ime/google/d3_lms/ko_2018030706.zip \
     vendor/gapps/arm64/addons/proprietary/usr/share/ime/google/d3_lms/mozc.data:system/usr/share/ime/google/d3_lms/mozc.data \
-    vendor/gapps/arm64/addons/proprietary/usr/share/ime/google/d3_lms/zh_CN_2018030706.zip:system/usr/share/ime/google/d3_lms/zh_CN_2018030706.zip \
+    vendor/gapps/arm64/addons/proprietary/usr/share/ime/google/d3_lms/zh_CN_2018030706.zip:system/usr/share/ime/google/d3_lms/zh_CN_2018030706.zip
+
+# Google TTS speech data
+PRODUCT_COPY_FILES += \
     vendor/gapps/arm64/addons/proprietary/usr/srec/en-US/SODA_punctuation_config.pb:system/usr/srec/en-US/SODA_punctuation_config.pb \
     vendor/gapps/arm64/addons/proprietary/usr/srec/en-US/SODA_punctuation_model.tflite:system/usr/srec/en-US/SODA_punctuation_model.tflite \
     vendor/gapps/arm64/addons/proprietary/usr/srec/en-US/acousticmodel/MARBLE_DICTATION_EP.endpointer_portable_lstm_mean_stddev:system/usr/srec/en-US/acousticmodel/MARBLE_DICTATION_EP.endpointer_portable_lstm_mean_stddev \
