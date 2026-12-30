@@ -82,3 +82,18 @@ unless `mka installclean` runs first.
 - The upstream BiTGApps project's installer is GPLv3; the bundled APKs remain
   Google's copyrighted works. This repository only repackages the payload for
   the local X663 build.
+
+## Commit conventions
+
+- One atomic commit per single logical change; push every commit immediately to `origin`.
+- Do not add explanatory lines/comments about an error or fix to source files; keep diagnostic context in the commit message only.
+- Commit message format (first line is the short commit heading):
+
+```text
+<short commit heading>
+
+File changed: <paths>
+Error: <observed error or N/A>
+Why it happened: <root cause>
+Fix: <change and verification>
+```
